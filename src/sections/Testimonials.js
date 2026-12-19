@@ -100,7 +100,7 @@ const Testimonials = () => {
     slidesToScroll: 1,
     autoplay: ITEMS.length > 1,
     autoplaySpeed: 6500,
-    dots: true,
+    dots: false,
     arrows: false,
     pauseOnHover: true,
     rtl: true,
@@ -136,7 +136,7 @@ const Testimonials = () => {
         </div>
 
         {ITEMS.length > 0 ? (
-          <div className="testimonials-slider pb-8">
+          <div className="testimonials-slider pb-2">
             <Slider {...sliderSettings}>
               {ITEMS.map((item, index) => (
                 <div key={item.reviewId || item.profile_url || index} className="px-2 md:px-8">
