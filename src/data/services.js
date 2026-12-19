@@ -33,12 +33,21 @@ import {
  *   faqs            Real customer questions with short, self-contained answers.
  *                   Add prices, durations and booking lead times here when you
  *                   are happy to publish them - concrete facts get cited.
- *   imageTag        Cloudinary tag for the gallery.
+ *   imageTag        Cloudinary tag for this service's own gallery photos.
+ *   fallbackImageTag  Shown only while imageTag has no photos in Cloudinary.
  */
 
-const PRICE_FAQ = (name) => ({
+const PRICE_BASIS = {
+    event: 'סוג האירוע, היקף השירות והמיקום',
+    onsite: 'משך הפעילות, מספר המשתתפים והמיקום',
+    treatment: 'סוג הטיפול',
+    lesson: 'היקף הסדנה ומשך המפגש',
+    group: 'מספר המשתתפות, משך הסדנה והמיקום',
+};
+
+const PRICE_FAQ = (name, basis = 'event') => ({
     q: `כמה עולה ${name}?`,
-    a: `המחיר נקבע לפי סוג האירוע, היקף השירות והמיקום. להצעת מחיר מדויקת אפשר לשלוח הודעה בוואטסאפ או להתקשר לרותם יפרח בטלפון 053-2509989.`,
+    a: `המחיר נקבע לפי ${PRICE_BASIS[basis]}. להצעת מחיר מדויקת אפשר לשלוח הודעה בוואטסאפ או להתקשר לרותם יפרח בטלפון 053-2509989.`,
 });
 
 const LOCATION_FAQ = {
@@ -181,7 +190,8 @@ export const SERVICES = [
         short: 'מראה מקצועי ומטופח לכנסים, הרצאות וראיונות.',
         summary:
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור לאירועים עסקיים - ראיונות עבודה, כנסים מקצועיים, הרצאות ופגישות לקוחות. האיפור טבעי ומעודן, בגוונים מתוחכמים, ונשאר מטופח לאורך יום עבודה ארוך.',
-        imageTag: 'evening-makeup',
+        imageTag: 'business-makeup',
+        fallbackImageTag: 'evening-makeup',
         ctaLink: 'https://wa.link/1deujn',
         ctaText: 'קבעי פגישה',
         description: [
@@ -240,7 +250,8 @@ export const SERVICES = [
         short: 'איפור עדין וחגיגי, במוצרים שמתאימים לעור צעיר.',
         summary:
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור לבנות מצווה ולימי הולדת: איפור טבעי, עדין וחגיגי, במוצרים איכותיים המותאמים לעור צעיר ורגיש, שנשאר רענן לאורך כל האירוע.',
-        imageTag: 'evening-makeup',
+        imageTag: 'bat-mitzvah-makeup',
+        fallbackImageTag: 'evening-makeup',
         ctaLink: 'https://wa.link/1deujn',
         ctaText: 'הזמיני ליום המיוחד',
         description: [
@@ -299,7 +310,8 @@ export const SERVICES = [
         short: 'איפור טבעי לעור צעיר, עם הדרכה לאיפור עצמי.',
         summary:
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור לנערות: איפור טבעי ומעודן במוצרים עדינים המותאמים לעור צעיר, יחד עם הדרכה מעשית לאיפור עצמי, להתאמת מוצרים ולשמירה על עור בריא.',
-        imageTag: 'evening-makeup',
+        imageTag: 'teen-makeup',
+        fallbackImageTag: 'evening-makeup',
         ctaLink: 'https://wa.link/1deujn',
         ctaText: 'בואי להכיר',
         description: [
@@ -342,7 +354,7 @@ export const SERVICES = [
                 q: 'האם הנערה לומדת להתאפר בעצמה?',
                 a: 'כן. כל נערה מקבלת הדרכה מעשית לאיפור עצמי, להתאמת מוצרים ולטיפוח העור, כך שהיא יוצאת עם כלים שישמשו אותה גם בהמשך.',
             },
-            PRICE_FAQ('איפור לנערות'),
+            PRICE_FAQ('איפור לנערות', 'treatment'),
             LOCATION_FAQ,
         ],
     },
@@ -401,7 +413,7 @@ export const SERVICES = [
                 q: 'אילו ציורים אפשר לבקש?',
                 a: 'המגוון רחב - מפרפרים עדינים, פרחים ודמויות אהובות ועד ציורים מורכבים ומרשימים. כל ציור מותאם לגיל ולבקשה של הילד.',
             },
-            PRICE_FAQ('ציורי פנים לאירוע'),
+            PRICE_FAQ('ציורי פנים לאירוע', 'onsite'),
         ],
     },
     {
@@ -416,7 +428,8 @@ export const SERVICES = [
         short: 'איפור שמתוכנן לתאורה, למצלמה ולשעות ארוכות.',
         summary:
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור לבמה, לימי צילום ולטלוויזיה. האיפור מתוכנן לתאורה חזקה, לזוויות צילום ולשעות ארוכות, ונעשה במוצרים מקצועיים שפותחו לצורכי במה ומסך.',
-        imageTag: 'evening-makeup',
+        imageTag: 'stage-tv-makeup',
+        fallbackImageTag: 'evening-makeup',
         ctaLink: 'https://wa.link/1deujn',
         ctaText: 'צרי קשר',
         description: [
@@ -517,7 +530,7 @@ export const SERVICES = [
                 q: 'איך שומרים על הגבות בין טיפול לטיפול?',
                 a: 'בסיום הטיפול רותם נותנת הדרכה מפורטת לתחזוקה בבית והמלצות אישיות להמשך.',
             },
-            PRICE_FAQ('עיצוב גבות'),
+            PRICE_FAQ('עיצוב גבות', 'treatment'),
             LOCATION_FAQ,
         ],
     },
@@ -576,7 +589,7 @@ export const SERVICES = [
                 q: 'מה מקבלים בסוף הסדנה?',
                 a: 'כל משתתפת יוצאת עם ידע מעשי שאפשר ליישם מיד, ועם חוברת הדרכה מפורטת שמלווה אותה אחרי הסדנה.',
             },
-            PRICE_FAQ('סדנת איפור אישית'),
+            PRICE_FAQ('סדנת איפור אישית', 'lesson'),
             LOCATION_FAQ,
         ],
     },
@@ -592,9 +605,10 @@ export const SERVICES = [
         short: 'חוויה משותפת למסיבת רווקות, יום גיבוש או ערב חברות.',
         summary:
             'סדנת האיפור הקבוצתית של רותם יפרח מתאימה למסיבות רווקות, ימי גיבוש לעובדות, חגיגות יום הולדת וערבי חברות. כל משתתפת מקבלת יחס אישי, לומדת טכניקות איפור מקצועיות ויוצאת עם חוברת הדרכה מפורטת.',
-        imageTag: 'evening-makeup',
+        imageTag: 'group-makeup-workshop',
+        fallbackImageTag: 'evening-makeup',
         ctaLink: 'https://wa.link/bpxxhn',
-        ctaText: 'בואו לחוויה קבוצתית',
+        ctaText: 'הזמיני סדנה קבוצתית',
         description: [
             'סדנת איפור קבוצתית היא חוויה מיוחדת המשלבת למידה איכותית עם אווירה אינטימית וחברתית. זו הזדמנות נהדרת לבלות עם חברות, לחגוג אירוע מיוחד, או ליצור חוויה משותפת עם הקולגות.',
             'במהלך הסדנה, כל משתתפת מקבלת תשומת לב אישית ולמידה מותאמת לרמת הידע שלה. אני מעבירה טכניקות מקצועיות, טיפים שימושיים, וידע מעשי שכל אחת יכולה ליישם מיד. האווירה נינוחה ומהנה, הלמידה ממוקדת ויעילה.',
@@ -635,7 +649,7 @@ export const SERVICES = [
                 q: 'מה מקבלות המשתתפות בסדנה?',
                 a: 'המשתתפות לומדות טכניקות איפור מקצועיות וטיפים שאפשר ליישם מיד, וכל אחת יוצאת עם חוברת הדרכה מפורטת.',
             },
-            PRICE_FAQ('סדנת איפור קבוצתית'),
+            PRICE_FAQ('סדנת איפור קבוצתית', 'group'),
         ],
     },
     {
@@ -697,7 +711,7 @@ export const SERVICES = [
                 q: 'איך מתאמים סדנה ליום הולדת?',
                 a: 'את פרטי הסדנה - התאריך, המיקום, מספר המשתתפות ומשך הפעילות - מתאמים מראש עם רותם יפרח בוואטסאפ או בטלפון 053-2509989.',
             },
-            PRICE_FAQ('סדנת איפור ליום הולדת'),
+            PRICE_FAQ('סדנת איפור ליום הולדת', 'group'),
         ],
     },
 ];

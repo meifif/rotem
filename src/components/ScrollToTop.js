@@ -37,7 +37,7 @@ const ScrollToTop = () => {
                     className={`fixed bottom-8 right-8 p-3 rounded-full bg-secondary-strong text-white shadow-lg
                         hover:bg-accent transition-all duration-300 transform hover:scale-110 z-50
                         opacity-90 hover:opacity-100 hover:shadow-gold`}
-                    aria-label="Scroll to top"
+                    aria-label="חזרה לראש העמוד"
                 >
                     <ChevronUp className="w-6 h-6" />
                 </button>

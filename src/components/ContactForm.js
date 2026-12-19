@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Send, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import WhatsAppIcon from '../utile/WhatsAppIcon';
+import { BUSINESS } from '../config/site';
 
 const ContactForm = ({ darkMode = false }) => {
     const [formData, setFormData] = useState({
@@ -8,7 +10,6 @@ const ContactForm = ({ darkMode = false }) => {
         email: '',
         message: '',
     });
-    const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
 
     const handleChange = (e) => {
@@ -18,21 +19,16 @@ const ContactForm = ({ darkMode = false }) => {
         });
     };
 
-    const handleSubmit = async (e) => {
+    // The site has no backend, so the form hands the message to WhatsApp:
+    // it opens a chat with Rotem with the details already typed in.
+    const handleSubmit = (e) => {
         e.preventDefault();
-        setIsSubmitting(true);
-        
-        // Simulate form submission
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        
-        setIsSubmitting(false);
+        const lines = ['היי רותם, פנייה מהאתר:', `שם: ${formData.name}`, `טלפון: ${formData.phone}`];
+        if (formData.email) lines.push(`אימייל: ${formData.email}`);
+        lines.push('', formData.message);
+        const url = `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
         setIsSubmitted(true);
-        
-        // Reset after showing success
-        setTimeout(() => {
-            setIsSubmitted(false);
-            setFormData({ name: '', phone: '', email: '', message: '' });
-        }, 3000);
     };
 
     const inputBaseStyles = darkMode 
@@ -50,10 +46,11 @@ const ContactForm = ({ darkMode = false }) => {
                     <Check className="w-8 h-8 text-white" />
                 </div>
                 <h3 className={`font-secondary text-2xl mb-3 ${darkMode ? 'text-white' : 'text-primary'}`}>
-                    תודה רבה
+                    ההודעה מוכנה בוואטסאפ
                 </h3>
                 <p className={darkMode ? 'text-white/70' : 'text-text-light'}>
-                    קיבלתי את ההודעה שלך ואשמח לחזור אלייך בהקדם
+                    נפתחה שיחת וואטסאפ עם הפרטים שמילאת - נשאר רק ללחוץ על שליחה.
+                    לא נפתח? אפשר גם להתקשר: {BUSINESS.phoneDisplay}
                 </p>
             </div>
         );
@@ -119,22 +116,14 @@ const ContactForm = ({ darkMode = false }) => {
 
             <button
                 type="submit"
-                disabled={isSubmitting}
-                className={`w-full inline-flex items-center justify-center gap-3 px-8 py-4 text-sm tracking-widest uppercase font-medium transition-all duration-500 ${
-                    isSubmitting
-                        ? 'bg-secondary-strong/50 cursor-not-allowed'
-                        : 'bg-secondary-strong hover:bg-accent hover:shadow-gold'
-                } text-white`}
+                className="w-full inline-flex items-center justify-center gap-3 px-8 py-4 text-sm tracking-widest uppercase font-medium transition-all duration-500 bg-secondary-strong hover:bg-accent hover:shadow-gold text-white"
             >
-                {isSubmitting ? (
-                    <span className="inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                ) : (
-                    <>
-                        <Send className="w-4 h-4" />
-                        <span>שלחי הודעה</span>
-                    </>
-                )}
+                <WhatsAppIcon className="w-5 h-5" />
+                <span>שליחה בוואטסאפ</span>
             </button>
+            <p className={`text-xs text-center ${darkMode ? 'text-white/60' : 'text-text-light'}`}>
+                הלחיצה פותחת את וואטסאפ עם ההודעה מוכנה לשליחה.
+            </p>
         </form>
     );
 };

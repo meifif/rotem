@@ -54,7 +54,7 @@ const InstagramFeed = () => {
                             <Instagram className="w-6 h-6 text-white" />
                         </div>
                         <h2 className="text-4xl md:text-5xl font-bold text-primary">
-                            עקבו אחרי באינסטגרם
+                            עקבי אחריי באינסטגרם
                         </h2>
                     </div>
                     <p className="text-lg text-gray-600 mb-8">
@@ -67,7 +67,7 @@ const InstagramFeed = () => {
                         className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform duration-300 shadow-lg text-lg"
                     >
                         <Instagram className="w-6 h-6" />
-                        עקבו אחרי @{instagramHandle}
+                        עקבי אחריי @{instagramHandle}
                     </a>
                 </div>
 

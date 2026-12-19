@@ -16,6 +16,7 @@ export const BUSINESS = {
     phoneIntl: '+972532509989',
     email: 'rotemshuman@gmail.com',
     whatsapp: 'https://wa.link/u26l5v',
+    whatsappNumber: '972532509989',
     street: 'רחוב עוזי חיטמן',
     city: 'חולון',
     country: 'IL',

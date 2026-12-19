@@ -73,7 +73,7 @@ const WorkSlider = () => {
                         <span className="w-12 h-px bg-secondary"></span>
                     </div>
                     <h2 className="font-secondary text-display text-primary mb-4">
-היופי שלכן                    </h2>
+היופי שלך                    </h2>
                     <p className="text-text-light max-w-2xl mx-auto">
                         הצצה לעולם היצירה שלי - כל פנים הן בד ייחודי
                     </p>

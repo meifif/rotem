@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -10,11 +10,14 @@ import ContactCTA from '../sections/ContactCTA';
 import CtaButton from '../sections/services/shared/CtaButton';
 import Seo, { breadcrumbNode, businessRef } from '../components/Seo';
 import NotFound from './NotFound';
-import { useCloudinaryTaggedImages } from '../hooks/useCloudinaryTaggedImages';
+import { fetchImagesByTag } from '../config/imageSource';
 import { BUSINESS, absoluteUrl } from '../config/site';
 import { SERVICES, getServiceBySlug, servicePath } from '../data/services';
 
-const NO_IMAGES = [];
+/** Slick's own arrows are labelled "Previous" / "Next" in English. */
+const SliderArrow = ({ className, style, onClick, label }) => (
+    <button type="button" className={className} style={style} onClick={onClick} aria-label={label} />
+);
 
 const sliderSettings = {
     dots: true,
@@ -27,10 +30,27 @@ const sliderSettings = {
     autoplaySpeed: 4000,
     adaptiveHeight: false,
     cssEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
+    prevArrow: <SliderArrow label="התמונה הקודמת" />,
+    nextArrow: <SliderArrow label="התמונה הבאה" />,
 };
 
-const Gallery = ({ tag, title }) => {
-    const images = useCloudinaryTaggedImages(tag, NO_IMAGES);
+const Gallery = ({ tag, fallbackTag, title }) => {
+    const [images, setImages] = useState([]);
+
+    // The service's own photos; the fallback tag is used only while it has none.
+    useEffect(() => {
+        let cancelled = false;
+        setImages([]);
+        (async () => {
+            let urls = await fetchImagesByTag(tag);
+            if (urls.length === 0 && fallbackTag) urls = await fetchImagesByTag(fallbackTag);
+            if (!cancelled) setImages(urls);
+        })();
+        return () => {
+            cancelled = true;
+        };
+    }, [tag, fallbackTag]);
+
     const sliderRef = useRef(null);
 
     // Slick can measure 0 width or misplace the track on first paint (RTL, async image URLs).
@@ -186,7 +206,7 @@ const ServicePage = () => {
                             ))}
                         </section>
 
-                        <Gallery tag={service.imageTag} title={service.title} />
+                        <Gallery tag={service.imageTag} fallbackTag={service.fallbackImageTag} title={service.title} />
 
                         {/* Features */}
                         <section className="bg-background-alt p-8 md:p-10 border-t border-b border-secondary/20 mb-16">

@@ -7,7 +7,7 @@ const BRANDS = [
         tagline: 'איפור וטיפוח מקצועי גרמני',
         description: 'מותג האיפור מס\' 1 בגרמניה - קאמופלאג\', מייקאפ, טיפוח ועוד.',
         byAppointment: true,
-        appointmentText: 'מפיצה רשמית - מוזמנות להגיע לתיאום',
+        appointmentText: 'מפיצה רשמית - מוזמנת להגיע בתיאום',
     },
     {
         name: 'עדה לזורגן',

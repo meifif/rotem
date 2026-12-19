@@ -4,6 +4,7 @@ import {Mail, MapPin, Phone} from 'lucide-react';
 import SocialMediaSection from "./SocialMediaSection";
 import WhatsAppIcon from "../utile/WhatsAppIcon";
 import { SERVICES, servicePath } from '../data/services';
+import { BUSINESS } from '../config/site';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
@@ -68,7 +69,7 @@ const Footer = () => {
 
                     {/* Contact info */}
                     <div>
-                        <h4 className="text-xs tracking-widest uppercase text-secondary mb-6">צרו קשר</h4>
+                        <h4 className="text-xs tracking-widest uppercase text-secondary mb-6">צרי קשר</h4>
                         <ul className="space-y-4">
                             <li>
                                 <a href="tel:053-2509989"
@@ -85,7 +86,7 @@ const Footer = () => {
                                 </a>
                             </li>
                             <li>
-                                <a href="https://wa.link/j96v07" target="_blank" rel="noreferrer"
+                                <a href={BUSINESS.whatsapp} target="_blank" rel="noreferrer"
                                    className="flex items-center gap-3 text-white/70 hover:text-secondary transition-colors duration-300 text-sm">
                                     <WhatsAppIcon className="w-4 h-4 text-secondary"/>
                                     WhatsApp
