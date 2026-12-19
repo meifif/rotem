@@ -1,5 +1,6 @@
 import React from 'react';
 import Slider from 'react-slick';
+import { Link } from 'react-router-dom';
 import { ExternalLink, Star } from 'lucide-react';
 import data from '../data/testimonials.json';
 
@@ -24,6 +25,69 @@ function StarRow({ rating }) {
         />
       ))}
     </div>
+  );
+}
+
+export const REVIEWS = ITEMS;
+export const GOOGLE_REVIEWS_URL = GOOGLE_URL;
+
+/** One Google review: reviewer, stars and the full text. */
+export function ReviewCard({ item, className = '' }) {
+  const name = item.reviewer || item.author || 'מבקר';
+  const profileUrl = item.profile_url || null;
+  const avatarSrc =
+    item.avatar_url ||
+    (typeof item.avatarUrl === 'string' ? item.avatarUrl : null);
+
+  return (
+    <figure className={`mx-auto max-w-2xl rounded-2xl border border-secondary/15 bg-white/80 backdrop-blur-sm px-8 py-10 shadow-sm ${className}`}>
+      <figcaption className="mb-6">
+        {/* Centered row: name (RTL) on the left, avatar on the right */}
+        <div
+          className="flex flex-row items-center justify-center gap-4 w-full flex-wrap"
+          dir="ltr"
+        >
+          <div className="text-right min-w-0 max-w-[calc(100%-4rem)] shrink" dir="rtl">
+            {profileUrl ? (
+              <a
+                href={profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-secondary-strong font-medium hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
+                dir="auto"
+                aria-label={`פרופיל Google של ${name}`}
+              >
+                {name}
+              </a>
+            ) : (
+              <span className="text-secondary-strong font-medium" dir="auto">
+                {name}
+              </span>
+            )}
+          </div>
+          {avatarSrc ? (
+            <img
+              src={avatarSrc.replace(/=s\d+-/, '=s128-')}
+              alt=""
+              width={56}
+              height={56}
+              className="w-14 h-14 rounded-full object-cover border border-secondary/20 shrink-0 bg-background"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : null}
+        </div>
+      </figcaption>
+      <StarRow rating={item.rating} />
+      <blockquote
+        className="text-primary text-lg md:text-xl leading-relaxed text-center"
+        cite={GOOGLE_URL}
+      >
+        <p dir="auto" className="font-medium">
+          {item.text || '—'}
+        </p>
+      </blockquote>
+    </figure>
   );
 }
 
@@ -73,67 +137,11 @@ const Testimonials = () => {
         {ITEMS.length > 0 ? (
           <div className="testimonials-slider pb-8">
             <Slider {...sliderSettings}>
-              {ITEMS.map((item, index) => {
-                const name = item.reviewer || item.author || 'מבקר';
-                const profileUrl = item.profile_url || null;
-                const avatarSrc =
-                  item.avatar_url ||
-                  (typeof item.avatarUrl === 'string' ? item.avatarUrl : null);
-                const cardKey = item.reviewId || profileUrl || index;
-
-                return (
-                <div key={cardKey} className="px-2 md:px-8">
-                  <figure className="mx-auto max-w-2xl rounded-2xl border border-secondary/15 bg-white/80 backdrop-blur-sm px-8 py-10 shadow-sm">
-                    <figcaption className="mb-6">
-                      {/* Centered row: name (RTL) on the left, avatar on the right */}
-                      <div
-                        className="flex flex-row items-center justify-center gap-4 w-full flex-wrap"
-                        dir="ltr"
-                      >
-                        <div className="text-right min-w-0 max-w-[calc(100%-4rem)] shrink" dir="rtl">
-                          {profileUrl ? (
-                            <a
-                              href={profileUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-secondary-strong font-medium hover:text-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
-                              dir="auto"
-                              aria-label={`פרופיל Google של ${name}`}
-                            >
-                              {name}
-                            </a>
-                          ) : (
-                            <span className="text-secondary-strong font-medium" dir="auto">
-                              {name}
-                            </span>
-                          )}
-                        </div>
-                        {avatarSrc ? (
-                          <img
-                            src={avatarSrc.replace(/=s\d+-/, '=s128-')}
-                            alt=""
-                            width={56}
-                            height={56}
-                            className="w-14 h-14 rounded-full object-cover border border-secondary/20 shrink-0 bg-background"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        ) : null}
-                      </div>
-                    </figcaption>
-                    <StarRow rating={item.rating} />
-                    <blockquote
-                      className="text-primary text-lg md:text-xl leading-relaxed text-center"
-                      cite={GOOGLE_URL}
-                    >
-                      <p dir="auto" className="font-medium">
-                        {item.text || '—'}
-                      </p>
-                    </blockquote>
-                  </figure>
+              {ITEMS.map((item, index) => (
+                <div key={item.reviewId || item.profile_url || index} className="px-2 md:px-8">
+                  <ReviewCard item={item} />
                 </div>
-                );
-              })}
+              ))}
             </Slider>
           </div>
         ) : (
@@ -143,7 +151,15 @@ const Testimonials = () => {
           </p>
         )}
 
-        <div className="text-center mt-4">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-4">
+          {ITEMS.length > 1 && (
+            <Link
+              to="/reviews"
+              className="inline-flex items-center min-h-[44px] px-4 py-2 text-sm tracking-widest uppercase font-medium text-secondary-strong hover:text-accent transition-colors duration-300 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              {`לקריאת כל ${ITEMS.length} הביקורות`}
+            </Link>
+          )}
           <a
             href={GOOGLE_URL}
             target="_blank"

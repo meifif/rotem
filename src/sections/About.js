@@ -1,5 +1,6 @@
 import React from 'react';
 import { useCloudinaryTaggedImages } from '../hooks/useCloudinaryTaggedImages';
+import { cloudinarySrcSet } from '../config/imageSource';
 
 const About = () => {
     const profileImages = useCloudinaryTaggedImages('profile', []);
@@ -25,6 +26,8 @@ const About = () => {
                                 {rotemSrc ? (
                                     <img
                                         src={rotemSrc}
+                                        srcSet={cloudinarySrcSet(rotemSrc, [700, 1400])}
+                                        sizes="(min-width: 1024px) 50vw, 100vw"
                                         alt="רותם יפרח - אמנית איפור"
                                         loading="lazy"
                                         width={672}

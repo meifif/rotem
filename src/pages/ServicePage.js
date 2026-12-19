@@ -10,9 +10,9 @@ import ContactCTA from '../sections/ContactCTA';
 import CtaButton from '../sections/services/shared/CtaButton';
 import Seo, { breadcrumbNode, businessRef } from '../components/Seo';
 import NotFound from './NotFound';
-import { fetchImagesByTag } from '../config/imageSource';
+import { cloudinarySrcSet, fetchImagesByTag } from '../config/imageSource';
 import { BUSINESS, absoluteUrl } from '../config/site';
-import { SERVICES, getServiceBySlug, servicePath } from '../data/services';
+import { SERVICES, getServiceBySlug, servicePath, serviceWhatsappUrl } from '../data/services';
 
 /** Slick's own arrows are labelled "Previous" / "Next" in English. */
 const SliderArrow = ({ className, style, onClick, label }) => (
@@ -83,8 +83,11 @@ const Gallery = ({ tag, fallbackTag, title }) => {
                                 <div className="aspect-[4/5]">
                                     <img
                                         src={image}
+                                        srcSet={cloudinarySrcSet(image, [700, 1400])}
+                                        sizes="(min-width: 768px) 672px, 100vw"
                                         alt={`${title} - עבודה של רותם יפרח, תמונה ${index + 1}`}
                                         className="w-full h-full object-cover"
+                                        loading={index === 0 ? undefined : 'lazy'}
                                         decoding="async"
                                         onLoad={
                                             index === 0
@@ -116,6 +119,12 @@ const ServicePage = () => {
         { name: service.title, path },
     ];
     const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
+    const ctaLink = serviceWhatsappUrl(service);
+    // Shown only once a price / duration has been approved and added in src/data/services.js.
+    const facts = [
+        service.priceFrom && { label: 'מחיר', value: `החל מ-${service.priceFrom}` },
+        service.duration && { label: 'משך', value: service.duration },
+    ].filter(Boolean);
 
     const graph = [
         {
@@ -129,7 +138,7 @@ const ServicePage = () => {
             areaServed: BUSINESS.areaServed.map((name) => ({ '@type': 'City', name })),
             availableChannel: {
                 '@type': 'ServiceChannel',
-                serviceUrl: service.ctaLink,
+                serviceUrl: ctaLink,
                 servicePhone: BUSINESS.phoneIntl,
             },
         },
@@ -191,7 +200,19 @@ const ServicePage = () => {
 
                             <h1 className="font-secondary text-display text-primary mb-6">{service.title}</h1>
                             <p className="text-lg text-text leading-relaxed mb-8">{service.summary}</p>
-                            <CtaButton link={service.ctaLink} text={service.ctaText} />
+                            {facts.length > 0 && (
+                                <dl className="flex flex-wrap gap-x-10 gap-y-4 mb-8">
+                                    {facts.map((fact) => (
+                                        <div key={fact.label}>
+                                            <dt className="text-xs tracking-widest uppercase font-medium text-secondary-strong mb-1">
+                                                {fact.label}
+                                            </dt>
+                                            <dd className="text-lg text-primary">{fact.value}</dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            )}
+                            <CtaButton link={ctaLink} text={service.ctaText} />
                         </div>
                     </header>
 
@@ -242,7 +263,7 @@ const ServicePage = () => {
                                 ))}
                             </div>
                             <div className="mt-10 text-center">
-                                <CtaButton link={service.ctaLink} text={service.ctaText} />
+                                <CtaButton link={ctaLink} text={service.ctaText} />
                             </div>
                         </section>
 

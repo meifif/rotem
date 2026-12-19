@@ -73,7 +73,7 @@ const Home = () => {
                 <section id="brands">
                     <BrandPartners />
                 </section>
-                <section id="testimonials">
+                <section id="reviews">
                     <Testimonials />
                 </section>
                 <section id="faq">

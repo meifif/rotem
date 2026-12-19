@@ -46,6 +46,12 @@ src/
 
 **Services**: all service content (copy, FAQ, meta title/description) lives in `src/data/services.js` and drives the homepage cards, the `/services/<slug>` pages (`src/pages/ServicePage.js`), JSON-LD and the sitemap.
 
+**WhatsApp CTAs**: service pages (and the floating button on them) use `serviceWhatsappUrl(service)` from `src/data/services.js`, which prefills a message naming the service. Optional `priceFrom` / `duration` fields on a service show a "starting from" price and duration on its page - add them only once approved.
+
+**Reviews**: `src/data/testimonials.json` feeds the homepage carousel and the full-text `/reviews` page. Do not add Review / AggregateRating schema.
+
+**Portfolio**: filters are the services' Cloudinary `imageTag`s; per-image caption and alt come from the image's contextual metadata in Cloudinary (`caption`, `alt`), falling back to the service name.
+
 **Per-page head**: `src/components/Seo.js` (title, description, canonical, Open Graph, JSON-LD). Business facts (name, address, phone, hours) live in `src/config/site.js` - keep them identical to the Google Business Profile.
 
 **Analytics**: Google Analytics 4 and Meta Pixel configured in `public/index.html`.

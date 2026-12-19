@@ -4,7 +4,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { fetchMainSlideImages, hasRemoteMainSlideSource } from '../config/imageSource';
+import { cloudinarySrcSet, fetchMainSlideImages, hasRemoteMainSlideSource } from '../config/imageSource';
 
 function getLocalMainSlideImages() {
     const importAll = (r) => r.keys().map(r);
@@ -91,6 +91,8 @@ const WorkSlider = () => {
                                     <div className="aspect-[4/5] overflow-hidden bg-background">
                                         <img
                                             src={image}
+                                            srcSet={cloudinarySrcSet(image, [400, 800])}
+                                            sizes="(min-width: 1024px) 400px, 320px"
                                             alt={`איפור של רותם יפרח - עבודה ${index + 1}`}
                                             className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                             loading="lazy"

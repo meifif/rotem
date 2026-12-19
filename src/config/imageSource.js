@@ -33,6 +33,15 @@ function buildCloudinaryUrl(publicId, version, format, width) {
   return `https://res.cloudinary.com/${cloudName}/image/upload/${transform}${v}${publicId}.${ext}`;
 }
 
+/**
+ * srcset for a Cloudinary URL built above: the same image at each of `widths`.
+ * Returns undefined for other URLs (local fallback images, JSON-list URLs).
+ */
+export function cloudinarySrcSet(url, widths) {
+  if (typeof url !== 'string' || !/\/image\/upload\/[^/]*\bw_\d+/.test(url)) return undefined;
+  return widths.map((w) => `${url.replace(/\bw_\d+/, `w_${w}`)} ${w}w`).join(', ');
+}
+
 /** Fisher–Yates shuffle; returns a new array. */
 function shuffleArray(items) {
   const arr = [...items];
@@ -43,16 +52,21 @@ function shuffleArray(items) {
   return arr;
 }
 
-async function fetchCloudinaryList(
-  tag,
-  { newestFirst = false, sortByPublicId = false, randomOrder = false, width } = {},
-) {
+async function fetchCloudinaryResources(tag) {
   if (!cloudName) return null;
   const url = `https://res.cloudinary.com/${cloudName}/image/list/${encodeURIComponent(tag)}.json`;
   const res = await fetch(url);
   if (!res.ok) return null;
   const data = await res.json();
-  const resources = data?.resources || [];
+  return data?.resources || [];
+}
+
+async function fetchCloudinaryList(
+  tag,
+  { newestFirst = false, sortByPublicId = false, randomOrder = false, width } = {},
+) {
+  const resources = await fetchCloudinaryResources(tag);
+  if (!resources) return null;
   let ordered;
   if (sortByPublicId) {
     ordered = [...resources].sort((a, b) =>
@@ -93,6 +107,43 @@ export async function fetchPortfolioImages() {
     if (Array.isArray(urls) && urls.length) return shuffleArray(urls);
   }
   return [];
+}
+
+/**
+ * Portfolio as items: { id, url, alt, caption, categories }.
+ *
+ * - Images come from the portfolio tag plus every tag in `categoryTags` (the
+ *   services' gallery tags); `categories` lists which of those tags an image carries.
+ * - `alt` and `caption` are read from the image's contextual metadata in Cloudinary
+ *   (Media Library → image → Metadata → "Description (alt)" and "Title (caption)").
+ *   They are empty strings when not filled in.
+ */
+export async function fetchPortfolioItems(categoryTags = []) {
+  if (!cloudName) {
+    const urls = await fetchPortfolioImages();
+    return urls.map((url) => ({ id: url, url, alt: '', caption: '', categories: [] }));
+  }
+  const safe = (tag) => fetchCloudinaryResources(tag).catch(() => null);
+  const [main, ...byTag] = await Promise.all([safe(portfolioTag), ...categoryTags.map(safe)]);
+  const items = new Map();
+  const add = (r) => {
+    if (!items.has(r.public_id)) {
+      const custom = r.context?.custom || {};
+      items.set(r.public_id, {
+        id: r.public_id,
+        url: buildCloudinaryUrl(r.public_id, r.version, r.format, WIDTHS.portfolio),
+        alt: custom.alt || '',
+        caption: custom.caption || '',
+        categories: [],
+      });
+    }
+    return items.get(r.public_id);
+  };
+  shuffleArray(main || []).forEach(add);
+  byTag.forEach((resources, i) => {
+    (resources || []).forEach((r) => add(r).categories.push(categoryTags[i]));
+  });
+  return [...items.values()];
 }
 
 export async function fetchMainSlideImages() {

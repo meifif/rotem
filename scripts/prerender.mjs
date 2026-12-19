@@ -120,6 +120,7 @@ ${SERVICE_SUMMARIES.map((s) => `- [${s.title}](${urlFor(s.path)}): ${s.summary}`
 
 - [אודות רותם יפרח](${urlFor('/about')}): ניסיון, הכשרה, שעות פעילות ופרטי קשר
 - [תיק עבודות](${urlFor('/portfolio')}): תמונות של עבודות איפור
+- [ביקורות לקוחות](${urlFor('/reviews')}): ביקורות שכתבו לקוחות בגוגל, בטקסט מלא
 `;
 await writeFile(path.join(buildDir, 'llms.txt'), llms);
 

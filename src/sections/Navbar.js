@@ -21,7 +21,7 @@ const Navbar = () => {
         {href: '/#about', label: 'אודות'},
         {href: '/#services', label: 'שירותים', submenu: SERVICE_CATEGORIES},
         {href: '/#brands', label: 'לקנות איתי'},
-        {href: '/#testimonials', label: 'ביקורות'},
+        {href: '/#reviews', label: 'ביקורות'},
         {to: '/portfolio', label: 'תיק עבודות'},
     ];
 

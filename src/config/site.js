@@ -38,6 +38,10 @@ export const BUSINESS = {
     logo: `${SITE_URL}/logo.png`,
 };
 
+/** WhatsApp chat with Rotem, opened with `text` already typed in. */
+export const whatsappUrl = (text) =>
+    `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
 export const absoluteUrl = (path = '/') => (path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
 /**

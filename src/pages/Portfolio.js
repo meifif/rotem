@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
@@ -12,7 +12,8 @@ import {
     ZoomOut,
     RotateCcw,
 } from 'lucide-react';
-import { fetchPortfolioImages } from '../config/imageSource';
+import { cloudinarySrcSet, fetchPortfolioItems } from '../config/imageSource';
+import { SERVICES } from '../data/services';
 import Seo, { breadcrumbNode } from '../components/Seo';
 
 const portfolioGraph = [
@@ -22,6 +23,19 @@ const portfolioGraph = [
     ]),
 ];
 
+/** Filter categories = the services' own Cloudinary gallery tags. */
+const CATEGORIES = SERVICES.map((service) => ({ tag: service.imageTag, title: service.navTitle }));
+const CATEGORY_TITLES = Object.fromEntries(CATEGORIES.map((c) => [c.tag, c.title]));
+const ALL = 'all';
+
+/** Caption / alt written for the image in Cloudinary win; otherwise fall back to its service category. */
+const captionFor = (item) => item.caption || CATEGORY_TITLES[item.categories[0]] || '';
+const altFor = (item) => {
+    if (item.alt) return item.alt;
+    const category = CATEGORY_TITLES[item.categories[0]];
+    return category ? `${category} - עבודה של רותם יפרח` : 'עבודת איפור של רותם יפרח';
+};
+
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 
@@ -30,7 +44,8 @@ function clamp(n, min, max) {
 }
 
 const Portfolio = () => {
-    const [images, setImages] = useState([]);
+    const [items, setItems] = useState([]);
+    const [filter, setFilter] = useState(ALL);
     const [isLoaded, setIsLoaded] = useState(false);
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [selectedImageIndex, setSelectedImageIndex] = useState(null);
@@ -46,15 +61,25 @@ const Portfolio = () => {
     useEffect(() => {
         const loadImages = async () => {
             try {
-                const remote = await fetchPortfolioImages();
-                setImages(Array.isArray(remote) ? remote : []);
+                const remote = await fetchPortfolioItems(CATEGORIES.map((c) => c.tag));
+                setItems(Array.isArray(remote) ? remote : []);
             } catch {
-                setImages([]);
+                setItems([]);
             }
             setIsLoaded(true);
         };
         loadImages();
     }, []);
+
+    // Only categories that have photos get a filter button.
+    const filters = useMemo(
+        () => CATEGORIES.filter((c) => items.some((item) => item.categories.includes(c.tag))),
+        [items],
+    );
+    const images = useMemo(
+        () => (filter === ALL ? items : items.filter((item) => item.categories.includes(filter))),
+        [items, filter],
+    );
 
     useEffect(() => {
         setZoom(1);
@@ -301,8 +326,8 @@ const Portfolio = () => {
                                 >
                                     <img
                                         loading="lazy"
-                                        src={images[selectedImageIndex]}
-                                        alt="תמונת פורטפוליו מוגדלת"
+                                        src={images[selectedImageIndex].url}
+                                        alt={altFor(images[selectedImageIndex])}
                                         className="max-h-full max-w-full object-contain"
                                         draggable={false}
                                         onDoubleClick={handleImageDoubleClick}
@@ -363,10 +388,29 @@ const Portfolio = () => {
                                 אין תמונות להצגה כרגע.
                             </p>
                         ) : null}
+                        {filters.length > 0 && (
+                            <div role="group" aria-label="סינון לפי סוג שירות" className="flex flex-wrap justify-center gap-2 mb-10">
+                                {[{ tag: ALL, title: 'הכל' }, ...filters].map((c) => (
+                                    <button
+                                        key={c.tag}
+                                        type="button"
+                                        aria-pressed={filter === c.tag}
+                                        onClick={() => setFilter(c.tag)}
+                                        className={`min-h-[44px] px-5 text-sm border transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary ${
+                                            filter === c.tag
+                                                ? 'bg-secondary-strong border-secondary-strong text-white'
+                                                : 'bg-transparent border-border text-text hover:border-secondary-strong hover:text-secondary-strong'
+                                        }`}
+                                    >
+                                        {c.title}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
                             {images.map((image, index) => (
                                 <button
-                                    key={index}
+                                    key={image.id}
                                     type="button"
                                     className="group relative flex aspect-[3/4] w-full min-w-0 cursor-pointer overflow-hidden border-0 bg-background-alt p-0 text-start shadow-none ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
                                     onClick={() => openModal(index)}
@@ -377,8 +421,10 @@ const Portfolio = () => {
                                     />
 
                                     <LazyLoadImage
-                                        src={image}
-                                        alt={`איפור של רותם יפרח - תמונה ${index + 1} מתיק העבודות`}
+                                        src={image.url}
+                                        srcSet={cloudinarySrcSet(image.url, [400, 800])}
+                                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                                        alt={altFor(image)}
                                         effect="blur"
                                         wrapperClassName="!block size-full min-h-0 min-w-0"
                                         className="size-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
@@ -388,6 +434,11 @@ const Portfolio = () => {
                                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                                         aria-hidden
                                     />
+                                    {captionFor(image) && (
+                                        <span className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-primary/80 to-transparent px-3 pb-2 pt-8 text-sm text-white">
+                                            {captionFor(image)}
+                                        </span>
+                                    )}
                                 </button>
                             ))}
                         </div>

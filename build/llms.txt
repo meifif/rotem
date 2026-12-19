@@ -27,3 +27,4 @@
 
 - [אודות רותם יפרח](https://rotem-ifrach.co/about): ניסיון, הכשרה, שעות פעילות ופרטי קשר
 - [תיק עבודות](https://rotem-ifrach.co/portfolio): תמונות של עבודות איפור
+- [ביקורות לקוחות](https://rotem-ifrach.co/reviews): ביקורות שכתבו לקוחות בגוגל, בטקסט מלא

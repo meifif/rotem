@@ -1,3 +1,4 @@
+import { whatsappUrl } from '../config/site';
 import {
     Briefcase,
     Cake,
@@ -33,6 +34,10 @@ import {
  *   faqs            Real customer questions with short, self-contained answers.
  *                   Add prices, durations and booking lead times here when you
  *                   are happy to publish them - concrete facts get cited.
+ *   priceFrom       Optional. "Starting from" price as text, e.g. '₪350'. Leave
+ *                   it out until the price is approved - nothing is shown and
+ *                   no price is published in the page's structured data.
+ *   duration        Optional. Typical length as text, e.g. 'כשעה וחצי'. Same rule.
  *   imageTag        Cloudinary tag for this service's own gallery photos.
  *   fallbackImageTag  Shown only while imageTag has no photos in Cloudinary.
  */
@@ -69,7 +74,6 @@ export const SERVICES = [
         summary:
             'רותם יפרח היא מאפרת כלות מחולון עם למעלה מעשר שנות ניסיון. איפור הכלות שלה כולל פגישת ייעוץ, איפור ניסיון מלא לפני החתונה, עבודה עם מוצרי פרימיום עמידים, ואפשרות לליווי וטאצ׳ אפ באולם.',
         imageTag: 'bridal-makeup',
-        ctaLink: 'https://wa.link/1deujn',
         ctaText: 'בואי לפגישת ייעוץ',
         description: [
             'איפור כלות הוא יצירה אמנותית שמחייבת הבנה עמוקה של מבנה הפנים, גוון העור, והחזון האסתטי של היום המיוחד. אני משקיעה זמן בייעוץ מעמיק, בו אנו בוחרות יחד את פלטת הצבעים, רמת הדרמטיות, והאופן שבו האיפור ישתלב עם השמלה, התסרוקת והתכשיטים.',
@@ -132,7 +136,6 @@ export const SERVICES = [
         summary:
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור ערב לאירועים - חתונות של קרובים וחברות, ערבי גאלה ואירועים משפחתיים. האיפור מותאם לסגנון האישי, לתאורה ולצילום, ונבנה כך שיחזיק מעמד לאורך כל הערב.',
         imageTag: 'evening-makeup',
-        ctaLink: 'https://wa.link/1deujn',
         ctaText: 'בואי לפגישה אישית',
         description: [
             'איפור ערב הוא אומנות של איזון עדין - בין אלגנטיות לדרמטיות, בין נוכחות להבנה עצמית. בפגישת הייעוץ שלנו, אני לומדת את הסגנון האישי שלך, מבנה הפנים, וסוג האירוע - חתונה של חברה, ערב גאלה, או אירוע משפחתי חשוב.',
@@ -192,7 +195,6 @@ export const SERVICES = [
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור לאירועים עסקיים - ראיונות עבודה, כנסים מקצועיים, הרצאות ופגישות לקוחות. האיפור טבעי ומעודן, בגוונים מתוחכמים, ונשאר מטופח לאורך יום עבודה ארוך.',
         imageTag: 'business-makeup',
         fallbackImageTag: 'evening-makeup',
-        ctaLink: 'https://wa.link/1deujn',
         ctaText: 'קבעי פגישה',
         description: [
             'איפור לסביבה עסקית דורש הבנה עדינה של איזון - בין מקצועיות לנשיות, בין נוכחות לעידון. הוא צריך לשדר ביטחון ואמינות, תוך שמירה על מראה טבעי ומעודן שמתאים לכל סביבה מקצועית.',
@@ -252,7 +254,6 @@ export const SERVICES = [
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור לבנות מצווה ולימי הולדת: איפור טבעי, עדין וחגיגי, במוצרים איכותיים המותאמים לעור צעיר ורגיש, שנשאר רענן לאורך כל האירוע.',
         imageTag: 'bat-mitzvah-makeup',
         fallbackImageTag: 'evening-makeup',
-        ctaLink: 'https://wa.link/1deujn',
         ctaText: 'הזמיני ליום המיוחד',
         description: [
             'איפור לבנות מצווה וימי הולדת הוא רגע מיוחד שמסמן מעבר ומעניק לכל ילדה תחושה של קסם. אני מבינה את החשיבות של היום הזה, והאיפור שאני יוצרת משלב בין רעננות הנעורים לתחושה חגיגית ומיוחדת.',
@@ -312,7 +313,6 @@ export const SERVICES = [
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור לנערות: איפור טבעי ומעודן במוצרים עדינים המותאמים לעור צעיר, יחד עם הדרכה מעשית לאיפור עצמי, להתאמת מוצרים ולשמירה על עור בריא.',
         imageTag: 'teen-makeup',
         fallbackImageTag: 'evening-makeup',
-        ctaLink: 'https://wa.link/1deujn',
         ctaText: 'בואי להכיר',
         description: [
             'איפור לנערות הוא יותר מסתם טכניקה - זו חוויה של גילוי עצמי והעצמה. אני מבינה את הרגישות והצרכים המיוחדים של גיל ההתבגרות, ויוצרת איפור שמדגיש את היופי הטבעי מבלי להעמיס.',
@@ -371,7 +371,6 @@ export const SERVICES = [
         summary:
             'רותם יפרח, אמנית איפור מחולון, מגיעה לימי הולדת, מסיבות, אירועי פורים וחגיגות משפחתיות ומציירת ציורי פנים לילדים בצבעים מקצועיים והיפואלרגניים, הבטוחים לעור רגיש.',
         imageTag: 'face-painting',
-        ctaLink: 'https://wa.link/1deujn',
         ctaText: 'הזמיני לאירוע',
         description: [
             'ציורי פנים הם אומנות קסומה שמעניקה לכל אירוע ילדים נופך מיוחד ואווירה חגיגית. אני מגיעה לימי הולדת, מסיבות, אירועי פורים, וחגיגות משפחתיות, ויוצרת לכל ילד ציור ייחודי שמעורר חיוכים ושמחה.',
@@ -430,7 +429,6 @@ export const SERVICES = [
             'רותם יפרח, מאפרת מקצועית מחולון, מציעה איפור לבמה, לימי צילום ולטלוויזיה. האיפור מתוכנן לתאורה חזקה, לזוויות צילום ולשעות ארוכות, ונעשה במוצרים מקצועיים שפותחו לצורכי במה ומסך.',
         imageTag: 'stage-tv-makeup',
         fallbackImageTag: 'evening-makeup',
-        ctaLink: 'https://wa.link/1deujn',
         ctaText: 'צרי קשר',
         description: [
             'איפור לבמה וטלוויזיה הוא תחום מקצועי ייחודי שדורש הבנה עמוקה של תאורה, מצלמה, וזוויות צילום. זה איפור שצריך לעבוד בתנאים קשים - אורות חזקים, שעות ארוכות, וזוויות רבות - ולהישאר מושלם לאורך כל הזמן.',
@@ -488,7 +486,6 @@ export const SERVICES = [
         summary:
             'רותם יפרח היא מעצבת גבות מחולון. עיצוב הגבות שלה מתחיל בניתוח מבנה הפנים, מיקום העיניים וצורת הגבה הטבעית, וכולל ניקוי, עיצוב מדויק בכלים מקצועיים והדרכה לשמירה על התוצאה בין טיפול לטיפול.',
         imageTag: 'eyebrow',
-        ctaLink: 'https://wa.link/1deujn',
         ctaText: 'קבעי פגישה',
         description: [
             'עיצוב גבות הוא אומנות עדינה של סימטריה, פרופורציות, ותשומת לב לפרטים הקטנים ביותר. גבות מעוצבות בצורה נכונה יכולות לשנות לחלוטין את המבט, להדגיש את העיניים, ולהעניק למבנה הפנים הרמוניה טבעית.',
@@ -547,7 +544,6 @@ export const SERVICES = [
         summary:
             'סדנת האיפור האישית של רותם יפרח היא מפגש אחת על אחת ללימוד איפור עצמי. הסדנה כוללת ניתוח של מבנה הפנים, גוון העור וצורת העיניים, התאמת צבעים ומוצרים, הדגמה ותרגול בליווי צמוד, וחוברת הדרכה מפורטת.',
         imageTag: 'personal-makeup-workshop',
-        ctaLink: 'https://wa.link/bpxxhn',
         ctaText: 'שריני מפגש אישי',
         description: [
             'סדנת איפור אישית היא השקעה בידע שיישאר אתך לתמיד. במהלך פגישה אינטימית וממוקדת, אני מעבירה אליך את הידע המקצועי שצברתי בשנים, ומתאימה אותו במיוחד לצרכים שלך.',
@@ -607,7 +603,6 @@ export const SERVICES = [
             'סדנת האיפור הקבוצתית של רותם יפרח מתאימה למסיבות רווקות, ימי גיבוש לעובדות, חגיגות יום הולדת וערבי חברות. כל משתתפת מקבלת יחס אישי, לומדת טכניקות איפור מקצועיות ויוצאת עם חוברת הדרכה מפורטת.',
         imageTag: 'group-makeup-workshop',
         fallbackImageTag: 'evening-makeup',
-        ctaLink: 'https://wa.link/bpxxhn',
         ctaText: 'הזמיני סדנה קבוצתית',
         description: [
             'סדנת איפור קבוצתית היא חוויה מיוחדת המשלבת למידה איכותית עם אווירה אינטימית וחברתית. זו הזדמנות נהדרת לבלות עם חברות, לחגוג אירוע מיוחד, או ליצור חוויה משותפת עם הקולגות.',
@@ -665,7 +660,6 @@ export const SERVICES = [
         summary:
             'סדנת האיפור ליום הולדת של רותם יפרח היא פעילות למסיבות יום הולדת של נערות. המשתתפות לומדות ומתנסות באיפור עדין ומתאים לגיל, במוצרים איכותיים המותאמים לעור צעיר ורגיש, וכל אחת מקבלת יחס אישי.',
         imageTag: 'birthday-makeup-workshop',
-        ctaLink: 'https://wa.link/bpxxhn',
         ctaText: 'הזמיני סדנה ליום ההולדת',
         description: [
             'סדנת איפור ליום הולדת היא פעילות שהופכת את המסיבה לחוויה שזוכרים. במקום עוד הפעלה רגילה, כלת השמחה והחברות שלה יושבות יחד, מתנסות, צוחקות ולומדות משהו חדש - באווירה נעימה, חגיגית ומלאת כיף.',
@@ -728,3 +722,7 @@ export const SERVICE_CATEGORIES = [
 export const servicePath = (slug) => `/services/${slug}`;
 
 export const getServiceBySlug = (slug) => SERVICES.find((s) => s.slug === slug);
+
+/** WhatsApp link whose prefilled message names the service the visitor is reading about. */
+export const serviceWhatsappUrl = (service) =>
+    whatsappUrl(`היי רותם, הגעתי מהאתר ואשמח לקבל פרטים על ${service.title}`);

@@ -10,7 +10,7 @@ const Footer = () => {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-primary text-white">
+        <footer className="bg-primary text-white pb-16 md:pb-0">
             {/* Main footer content */}
             <div className="container mx-auto px-6 lg:px-12 py-16 lg:py-20">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
@@ -53,7 +53,7 @@ const Footer = () => {
                                 </a>
                             </li>
                             <li>
-                                <a href="/#testimonials"
+                                <a href="/#reviews"
                                    className="text-white/70 hover:text-secondary transition-colors duration-300 text-sm">
                                     ביקורות
                                 </a>
