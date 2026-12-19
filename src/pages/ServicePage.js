@@ -34,6 +34,8 @@ const sliderSettings = {
     nextArrow: <SliderArrow label="התמונה הבאה" />,
 };
 
+const SINGLE_IMAGE_SETTINGS = { infinite: false, autoplay: false, dots: false, arrows: false, swipe: false };
+
 const Gallery = ({ tag, fallbackTag, title }) => {
     const [images, setImages] = useState([]);
 
@@ -76,7 +78,8 @@ const Gallery = ({ tag, fallbackTag, title }) => {
     return (
         <section aria-label={`גלריית ${title}`} className="mb-16">
             <div className="max-w-2xl mx-auto">
-                <Slider ref={sliderRef} {...sliderSettings}>
+                {/* With one photo slick still clones it for the infinite loop: show it once, no carousel. */}
+                <Slider ref={sliderRef} {...sliderSettings} {...(images.length === 1 ? SINGLE_IMAGE_SETTINGS : {})}>
                     {images.map((image, index) => (
                         <div key={image} className="px-1">
                             <div className="relative overflow-hidden bg-background-alt">
