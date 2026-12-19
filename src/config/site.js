@@ -27,12 +27,16 @@ export const BUSINESS = {
     closes: '23:00',
     hoursText: 'ימים ראשון עד שישי, 07:00-23:00, בתיאום מראש',
     googleProfile: 'https://g.page/r/CeAwVxpZoD2rEAE',
+    // Same profile, opened in Google Search instead of Google Maps.
+    googleSearchProfile: 'https://share.google/SxFJkuqGQvO8yS6pq',
+    easy: 'https://easy.co.il/page/10142363',
     sameAs: [
         'https://www.facebook.com/makeupbyrotemi',
         'https://www.instagram.com/makeupbyrotemi/',
         'https://www.tiktok.com/@rotem.shuman',
         'https://www.threads.net/@makeupbyrotemi',
         'https://g.page/r/CeAwVxpZoD2rEAE',
+        'https://easy.co.il/page/10142363',
     ],
     ogImage: `${SITE_URL}/og-image.jpg`,
     logo: `${SITE_URL}/logo.png`,

@@ -3,8 +3,9 @@ import Slider from 'react-slick';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Star } from 'lucide-react';
 import data from '../data/testimonials.json';
+import { BUSINESS } from '../config/site';
 
-const GOOGLE_URL = data.googleReviewUrl || 'https://g.page/r/CeAwVxpZoD2rEAE';
+const GOOGLE_URL = BUSINESS.googleSearchProfile;
 const ITEMS = Array.isArray(data.items) ? data.items : [];
 
 function StarRow({ rating }) {

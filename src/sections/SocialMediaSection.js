@@ -1,5 +1,23 @@
 import React from 'react';
-import { Facebook, Instagram } from 'lucide-react';
+import { Facebook, Instagram, MapPin } from 'lucide-react';
+import { BUSINESS } from '../config/site';
+
+const LetterIcon = ({ letter }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <text
+            x="12"
+            y="12"
+            textAnchor="middle"
+            dominantBaseline="central"
+            fill="currentColor"
+            fontSize="18"
+            fontWeight="700"
+            fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
+        >
+            {letter}
+        </text>
+    </svg>
+);
 
 const SocialMediaSection = () => {
     const socialLinks = [
@@ -34,11 +52,26 @@ const SocialMediaSection = () => {
                     <path d="M15 9v6"></path>
                 </svg>
             )
+        },
+        {
+            href: BUSINESS.googleSearchProfile,
+            label: "רותם יפרח בגוגל",
+            icon: <LetterIcon letter="G" />
+        },
+        {
+            href: BUSINESS.googleProfile,
+            label: "רותם יפרח בגוגל מפות",
+            icon: <MapPin size={18} />
+        },
+        {
+            href: BUSINESS.easy,
+            label: "רותם יפרח באיזי",
+            icon: <LetterIcon letter="e" />
         }
     ];
 
     return (
-        <div className="flex gap-3 mt-4">
+        <div className="flex flex-wrap gap-3 mt-4">
             {socialLinks.map((social, index) => (
                 <a 
                     key={index}
