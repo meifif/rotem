@@ -10,22 +10,42 @@ const InstagramFeed = () => {
     const embedContainerRef = useRef(null);
 
     useEffect(() => {
-        // Load Instagram embed script
-        if (!window.instgrm) {
-            const script = document.createElement('script');
-            script.src = 'https://www.instagram.com/embed.js';
-            script.async = true;
-            script.onload = () => {
+        // The embed pulls in ~1.5MB of Instagram code and sets third-party cookies,
+        // so it is loaded only once the visitor scrolls near this section.
+        const loadEmbed = () => {
+            if (!window.instgrm) {
+                const script = document.createElement('script');
+                script.src = 'https://www.instagram.com/embed.js';
+                script.async = true;
+                script.onload = () => {
+                    setScriptLoaded(true);
+                    if (window.instgrm) {
+                        window.instgrm.Embeds.process();
+                    }
+                };
+                document.body.appendChild(script);
+            } else {
                 setScriptLoaded(true);
-                if (window.instgrm) {
-                    window.instgrm.Embeds.process();
-                }
-            };
-            document.body.appendChild(script);
-        } else {
-            setScriptLoaded(true);
-            window.instgrm.Embeds.process();
+                window.instgrm.Embeds.process();
+            }
+        };
+
+        const target = embedContainerRef.current;
+        if (!target || typeof IntersectionObserver === 'undefined') {
+            loadEmbed();
+            return undefined;
         }
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    observer.disconnect();
+                    loadEmbed();
+                }
+            },
+            { rootMargin: '600px 0px' },
+        );
+        observer.observe(target);
+        return () => observer.disconnect();
     }, []);
 
     useEffect(() => {

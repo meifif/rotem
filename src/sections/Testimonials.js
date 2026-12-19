@@ -12,6 +12,7 @@ function StarRow({ rating }) {
   return (
     <div
       className="flex gap-0.5 justify-center mb-4 text-accent"
+      role="img"
       aria-label={`דירוג ${n} מתוך 5`}
     >
       {Array.from({ length: 5 }, (_, i) => (

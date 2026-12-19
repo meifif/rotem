@@ -19,7 +19,7 @@ const ContactCTA = () => {
                     {/* Section header */}
                     <div className="flex items-center justify-center gap-4 mb-8">
                         <span className="w-12 h-px bg-secondary"></span>
-                        <span className="text-secondary-strong text-xs tracking-widest uppercase font-medium">צרי קשר</span>
+                        <span className="text-secondary text-xs tracking-widest uppercase font-medium">צרי קשר</span>
                         <span className="w-12 h-px bg-secondary"></span>
                     </div>
 

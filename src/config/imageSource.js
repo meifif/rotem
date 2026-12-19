@@ -15,11 +15,22 @@ const mainSlideTag = process.env.REACT_APP_MAINSLIDE_DIR || 'main-slide';
 const portfolioJsonUrl = process.env.REACT_APP_PORTFOLIO_IMAGES_URL;
 const mainSlideJsonUrl = process.env.REACT_APP_MAINSLIDE_IMAGES_URL;
 
-function buildCloudinaryUrl(publicId, version, format) {
+/**
+ * Widths requested from Cloudinary, roughly 2x the largest size each gallery is shown at.
+ * Cloudinary resizes on the fly (never upscaling) and serves WebP/AVIF where supported.
+ */
+const WIDTHS = {
+  slider: 800,
+  gallery: 1400,
+  portfolio: 1600,
+};
+
+function buildCloudinaryUrl(publicId, version, format, width) {
   if (!cloudName) return null;
   const ext = format || 'jpg';
   const v = version ? `v${version}/` : '';
-  return `https://res.cloudinary.com/${cloudName}/image/upload/${v}${publicId}.${ext}`;
+  const transform = `f_auto,q_auto${width ? `,c_limit,w_${width}` : ''}/`;
+  return `https://res.cloudinary.com/${cloudName}/image/upload/${transform}${v}${publicId}.${ext}`;
 }
 
 /** Fisher–Yates shuffle; returns a new array. */
@@ -34,7 +45,7 @@ function shuffleArray(items) {
 
 async function fetchCloudinaryList(
   tag,
-  { newestFirst = false, sortByPublicId = false, randomOrder = false } = {},
+  { newestFirst = false, sortByPublicId = false, randomOrder = false, width } = {},
 ) {
   if (!cloudName) return null;
   const url = `https://res.cloudinary.com/${cloudName}/image/list/${encodeURIComponent(tag)}.json`;
@@ -60,7 +71,7 @@ async function fetchCloudinaryList(
       : [...resources].sort(byCreated);
   }
   return ordered
-    .map((r) => buildCloudinaryUrl(r.public_id, r.version, r.format))
+    .map((r) => buildCloudinaryUrl(r.public_id, r.version, r.format, width))
     .filter(Boolean);
 }
 
@@ -74,7 +85,7 @@ async function fetchJsonUrl(url) {
 
 export async function fetchPortfolioImages() {
   if (cloudName) {
-    const urls = await fetchCloudinaryList(portfolioTag, { randomOrder: true });
+    const urls = await fetchCloudinaryList(portfolioTag, { randomOrder: true, width: WIDTHS.portfolio });
     if (Array.isArray(urls) && urls.length) return urls;
   }
   if (portfolioJsonUrl) {
@@ -86,7 +97,7 @@ export async function fetchPortfolioImages() {
 
 export async function fetchMainSlideImages() {
   if (cloudName) {
-    const urls = await fetchCloudinaryList(mainSlideTag);
+    const urls = await fetchCloudinaryList(mainSlideTag, { width: WIDTHS.slider });
     if (Array.isArray(urls) && urls.length) return urls;
   }
   if (mainSlideJsonUrl) {
@@ -107,7 +118,7 @@ export function hasRemoteMainSlideSource() {
 export async function fetchImagesByTag(tag, options = {}) {
   if (!cloudName) return [];
   try {
-    const urls = await fetchCloudinaryList(tag, { ...options, sortByPublicId: true });
+    const urls = await fetchCloudinaryList(tag, { width: WIDTHS.gallery, ...options, sortByPublicId: true });
     return Array.isArray(urls) ? urls : [];
   } catch {
     return [];

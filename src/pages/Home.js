@@ -54,7 +54,7 @@ const Home = () => {
         <div dir="rtl" className="font-primary text-right bg-background text-text overflow-x-hidden">
             <Seo title={HOME_TITLE} description={HOME_DESCRIPTION} path="/" graph={homeGraph} />
             <Helmet>
-                <link rel="preload" as="image" href="/hero-home.jpg" fetchpriority="high" />
+                <link rel="preload" as="image" href="/hero-home.webp" type="image/webp" fetchpriority="high" />
             </Helmet>
             <Navbar />
             <main>

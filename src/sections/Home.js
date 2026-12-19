@@ -57,7 +57,7 @@ const RotemHome = () => {
                 <div className="mb-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.25s', animationFillMode: 'forwards' }}>
                     <div className="mx-auto max-w-md w-full aspect-[3/4] overflow-hidden rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
                         <img
-                            src={`${process.env.PUBLIC_URL}/hero-home.jpg`}
+                            src={`${process.env.PUBLIC_URL}/hero-home.webp`}
                             alt="רותם יפרח, אמנית איפור, ליד שולחן האיפור"
                             className="w-full h-full object-cover object-center"
                             fetchPriority="high"
