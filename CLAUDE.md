@@ -24,7 +24,7 @@ npm run deploy     # Deploy to GitHub Pages
 ```
 src/
 ├── sections/          # Full-width page sections (Navbar, Home, Services, etc.)
-│   └── services/      # Individual service pages with shared ServiceLayout
+│   └── services/      # Shared CTA button for service pages
 ├── pages/             # Route-level components (Home, Portfolio, NotFound)
 ├── components/        # Reusable UI elements (ContactForm, Button, ScrollToTop)
 ├── config/            # Image source configuration (Cloudinary/JSON/local fallback)
@@ -40,7 +40,13 @@ src/
 - **Main slider**: Cloudinary → JSON URL → local files in `src/assets/main-slide`.
 - **Service / About galleries**: Cloudinary tags matching former `src/img` folder names (no local fallback).
 
-**Routing**: React Router v6 with BrowserRouter. Custom 404 handling via build script.
+**Routing**: React Router v6 with BrowserRouter. Routes are declared in `AppRoutes` (`src/App.js`).
+
+**Static prerendering (SEO/GEO)**: `npm run build` runs `scripts/prerender.mjs` after the CRA build. It renders every route in `ROUTES` (`src/prerender.js`) to its own HTML file (`build/services/<slug>.html`, served by GitHub Pages at `/services/<slug>`), and generates `sitemap.xml`, `robots.txt`, `llms.txt` and `404.html`. The browser hydrates that markup (`src/index.js`), so components must render the same output on the server and on first client render: no `window`/`document` during render, and data fetched in effects only. A new route needs an entry in `ROUTES` and a `<Seo>` element.
+
+**Services**: all service content (copy, FAQ, meta title/description) lives in `src/data/services.js` and drives the homepage cards, the `/services/<slug>` pages (`src/pages/ServicePage.js`), JSON-LD and the sitemap.
+
+**Per-page head**: `src/components/Seo.js` (title, description, canonical, Open Graph, JSON-LD). Business facts (name, address, phone, hours) live in `src/config/site.js` - keep them identical to the Google Business Profile.
 
 **Analytics**: Google Analytics 4 and Meta Pixel configured in `public/index.html`.
 

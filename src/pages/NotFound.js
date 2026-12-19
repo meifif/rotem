@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import Seo from '../components/Seo';
 
 const NotFound = () => {
     return (
@@ -8,9 +8,11 @@ const NotFound = () => {
             dir="rtl"
             className="min-h-screen flex items-center justify-center p-6 font-primary bg-background text-text"
         >
-            <Helmet>
-                <title>404 - הדף לא נמצא | רותם יפרח - אמנית איפור</title>
-            </Helmet>
+            <Seo
+                title="404 - הדף לא נמצא | רותם יפרח - אמנית איפור"
+                description="הדף שחיפשת לא נמצא."
+                noindex
+            />
             <div className="card-elegant animate-fade-in-up text-center max-w-[28rem] py-10 px-8 shadow-elegant rounded-sm">
                 <h1 className="font-secondary text-heading text-primary mb-4">
                     אופס! הדף לא נמצא

@@ -13,6 +13,14 @@ import {
     RotateCcw,
 } from 'lucide-react';
 import { fetchPortfolioImages } from '../config/imageSource';
+import Seo, { breadcrumbNode } from '../components/Seo';
+
+const portfolioGraph = [
+    breadcrumbNode([
+        { name: 'בית', path: '/' },
+        { name: 'תיק עבודות', path: '/portfolio' },
+    ]),
+];
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
@@ -23,6 +31,7 @@ function clamp(n, min, max) {
 
 const Portfolio = () => {
     const [images, setImages] = useState([]);
+    const [isLoaded, setIsLoaded] = useState(false);
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [selectedImageIndex, setSelectedImageIndex] = useState(null);
     const [zoom, setZoom] = useState(1);
@@ -42,6 +51,7 @@ const Portfolio = () => {
             } catch {
                 setImages([]);
             }
+            setIsLoaded(true);
         };
         loadImages();
     }, []);
@@ -321,6 +331,12 @@ const Portfolio = () => {
 
     return (
         <div dir="rtl" className="font-primary text-right bg-background text-text min-h-screen">
+            <Seo
+                title="תיק עבודות - איפור כלות, ערב ואירועים | רותם יפרח"
+                description="תיק העבודות של רותם יפרח, מאפרת מקצועית מחולון: תמונות של איפור כלות, איפור ערב ואירועים, עיצוב גבות וציורי פנים."
+                path="/portfolio"
+                graph={portfolioGraph}
+            />
             <Navbar />
             <main id="portfolio" className="pt-24">
                 <div className="section-luxury bg-primary text-white text-center">
@@ -342,7 +358,7 @@ const Portfolio = () => {
 
                 <div className="section-luxury">
                     <div className="container mx-auto px-6 lg:px-12">
-                        {images.length === 0 ? (
+                        {isLoaded && images.length === 0 ? (
                             <p className="py-16 text-center text-text-light" role="status">
                                 אין תמונות להצגה כרגע.
                             </p>
@@ -362,7 +378,7 @@ const Portfolio = () => {
 
                                     <LazyLoadImage
                                         src={image}
-                                        alt={`תמונת פורטפוליו ${index + 1}`}
+                                        alt={`איפור של רותם יפרח - תמונה ${index + 1} מתיק העבודות`}
                                         effect="blur"
                                         wrapperClassName="!block size-full min-h-0 min-w-0"
                                         className="size-full object-cover object-center transition-transform duration-700 group-hover:scale-105"

@@ -3,6 +3,7 @@ import {Link} from 'react-router-dom';
 import {Mail, MapPin, Phone} from 'lucide-react';
 import SocialMediaSection from "./SocialMediaSection";
 import WhatsAppIcon from "../utile/WhatsAppIcon";
+import { SERVICES, servicePath } from '../data/services';
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
@@ -106,6 +107,25 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Services - links to every service page from every page */}
+            <nav aria-label="שירותים" className="border-t border-white/10">
+                <div className="container mx-auto px-6 lg:px-12 py-8">
+                    <h4 className="text-xs tracking-widest uppercase text-secondary mb-4">שירותים</h4>
+                    <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                        {SERVICES.map((service) => (
+                            <li key={service.slug}>
+                                <Link
+                                    to={servicePath(service.slug)}
+                                    className="inline-flex items-center min-h-[44px] text-white/70 hover:text-secondary transition-colors duration-300 text-sm"
+                                >
+                                    {service.title}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </nav>
 
             {/* Bottom bar */}
             <div className="border-t border-white/10">

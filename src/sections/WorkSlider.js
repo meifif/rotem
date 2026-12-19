@@ -91,7 +91,7 @@ const WorkSlider = () => {
                                     <div className="aspect-[4/5] overflow-hidden bg-background">
                                         <img
                                             src={image}
-                                            alt={`Rotem's Work ${index + 1}`}
+                                            alt={`איפור של רותם יפרח - עבודה ${index + 1}`}
                                             className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                             loading="lazy"
                                             decoding="async"

@@ -38,7 +38,7 @@ const RotemHome = () => {
                 <div className="mb-6 opacity-0 animate-fade-in-up" style={{ animationDelay: '0s', animationFillMode: 'forwards' }}>
                     <img
                         src="/logo.png"
-                        alt="Rotem Ifrach Logo"
+                        alt="הלוגו של רותם יפרח"
                         className="w-28 h-28 mx-auto opacity-90 object-contain"
                         width={112}
                         height={112}
@@ -48,7 +48,7 @@ const RotemHome = () => {
                 {/* Elegant decorative element */}
                 <div className="flex items-center justify-center gap-4 mb-8 opacity-0 animate-fade-in" style={{ animationDelay: '0.15s', animationFillMode: 'forwards' }}>
                     <span className="w-12 h-px bg-secondary"></span>
-                    <span className="text-secondary-strong text-sm tracking-widest uppercase font-primary">אמנית איפור</span>
+                    <h1 className="text-secondary-strong text-sm tracking-widest uppercase font-primary font-normal">רותם יפרח - אמנית איפור ומעצבת גבות</h1>
                     <span className="w-12 h-px bg-secondary"></span>
                 </div>
 

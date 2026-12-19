@@ -1,9 +1,15 @@
 import React from 'react';
 import Footer from "../sections/Footer";
+import Seo from '../components/Seo';
 
 const AccessibilityDeclaration = () => {
     return (
         <div dir="rtl" className="font-primary text-right bg-background text-text">
+            <Seo
+                title="הצהרת נגישות | רותם יפרח - אמנית איפור"
+                description="הצהרת הנגישות של אתר רותם יפרח, אמנית איפור ומעצבת גבות, ופרטי יצירת קשר בנושא נגישות."
+                path="/accessibility"
+            />
             <div className="bg-white p-8 rounded-lg shadow-md max-w-4xl mx-auto my-10">
                 <h1 className="text-3xl font-bold mb-6 text-pink-600 text-center">הצהרת נגישות</h1>
                 <div className="space-y-4 text-right">
@@ -37,7 +43,7 @@ const AccessibilityDeclaration = () => {
                         <br/>
                         דוא"ל: rotemshuman@gmail.com
                     </p>
-                    <p>
+                    <p suppressHydrationWarning>
                         הצהרת הנגישות עודכנה לאחרונה בתאריך: {new Date().toLocaleDateString('he-IL')}
                     </p>
                 </div>
