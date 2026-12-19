@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, ChevronDown } from 'lucide-react';
 import WhatsAppIcon from "../utile/WhatsAppIcon";
+import { BUSINESS } from '../config/site';
 
 const RotemHome = () => {
     const services = [
@@ -48,7 +49,7 @@ const RotemHome = () => {
                 {/* Elegant decorative element */}
                 <div className="flex items-center justify-center gap-4 mb-8 opacity-0 animate-fade-in" style={{ animationDelay: '0.15s', animationFillMode: 'forwards' }}>
                     <span className="w-12 h-px bg-secondary"></span>
-                    <h1 className="text-secondary-strong text-sm tracking-widest uppercase font-primary font-normal">רותם יפרח - אמנית איפור ומעצבת גבות</h1>
+                    <h1 className="text-secondary-strong text-sm tracking-widest uppercase font-primary font-normal">רותם יפרח - מאפרת מקצועית ומעצבת גבות</h1>
                     <span className="w-12 h-px bg-secondary"></span>
                 </div>
 
@@ -68,9 +69,15 @@ const RotemHome = () => {
                 </div>
 
                 {/* Tagline */}
-                <p className="font-secondary text-2xl md:text-3xl text-text-light mb-12 opacity-0 animate-fade-in-up" 
+                <p className="font-secondary text-2xl md:text-3xl text-text-light mb-6 opacity-0 animate-fade-in-up" 
                    style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>
                     איפור הוא אמנות, הפנים שלך הן הקנבס
+                </p>
+
+                {/* Plain statement of who, what and where - the first thing a search engine or AI assistant reads */}
+                <p className="text-text-light leading-relaxed max-w-2xl mx-auto mb-12 opacity-0 animate-fade-in-up"
+                   style={{ animationDelay: '0.45s', animationFillMode: 'forwards' }}>
+                    {BUSINESS.description}
                 </p>
 
                 {/* Services - elegant horizontal list */}

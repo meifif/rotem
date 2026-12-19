@@ -109,6 +109,7 @@ const llms = `# ${BUSINESS.name}
 - וואטסאפ: ${BUSINESS.whatsapp}
 - כתובת: ${BUSINESS.street}, ${BUSINESS.city}
 - אזורי שירות: ${BUSINESS.areaServed.join(', ')}
+- שעות פעילות: ${BUSINESS.hoursText}
 - ביקורות בגוגל: ${BUSINESS.googleProfile}
 
 ## שירותים
@@ -117,6 +118,7 @@ ${SERVICE_SUMMARIES.map((s) => `- [${s.title}](${urlFor(s.path)}): ${s.summary}`
 
 ## עמודים נוספים
 
+- [אודות רותם יפרח](${urlFor('/about')}): ניסיון, הכשרה, שעות פעילות ופרטי קשר
 - [תיק עבודות](${urlFor('/portfolio')}): תמונות של עבודות איפור
 `;
 await writeFile(path.join(buildDir, 'llms.txt'), llms);

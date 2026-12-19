@@ -134,12 +134,21 @@ const Footer = () => {
                         <p className="text-white/70 text-xs">
                             © {currentYear} רותם יפרח - אמנית איפור. כל הזכויות שמורות.
                         </p>
-                        <Link
-                            to="/accessibility"
-                            className="text-white/70 hover:text-secondary transition-colors duration-300 text-xs"
-                        >
-                            הצהרת נגישות
-                        </Link>
+                        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+                            {[
+                                { to: '/about', label: 'אודות רותם יפרח' },
+                                { to: '/privacy', label: 'מדיניות פרטיות' },
+                                { to: '/accessibility', label: 'הצהרת נגישות' },
+                            ].map((item) => (
+                                <Link
+                                    key={item.to}
+                                    to={item.to}
+                                    className="inline-flex items-center min-h-[44px] text-white/70 hover:text-secondary transition-colors duration-300 text-xs"
+                                >
+                                    {item.label}
+                                </Link>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </div>

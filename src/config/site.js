@@ -24,6 +24,7 @@ export const BUSINESS = {
     openingDays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     opens: '07:00',
     closes: '23:00',
+    hoursText: 'ימים ראשון עד שישי, 07:00-23:00, בתיאום מראש',
     googleProfile: 'https://g.page/r/CeAwVxpZoD2rEAE',
     sameAs: [
         'https://www.facebook.com/makeupbyrotemi',
@@ -37,3 +38,36 @@ export const BUSINESS = {
 };
 
 export const absoluteUrl = (path = '/') => (path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`);
+
+/**
+ * Questions people (and AI assistants) ask about the business as a whole.
+ * Shown on the homepage and published as FAQPage structured data.
+ * Keep answers short, factual and self-contained.
+ */
+export const HOME_FAQS = [
+    {
+        q: 'מי היא רותם יפרח?',
+        a: 'רותם יפרח היא מאפרת מקצועית ומעצבת גבות מחולון, עם למעלה מעשר שנות ניסיון. היא בוגרת ירין שחף ורוית אסף, ומתמחה באיפור כלות, איפור ערב ואירועים, עיצוב גבות וסדנאות איפור.',
+    },
+    {
+        q: 'אילו שירותים רותם יפרח מציעה?',
+        a: 'איפור כלות, איפור ערב ואירועים, איפור לאירועים עסקיים, איפור לבת מצווה וימי הולדת, איפור לנערות, איפור לבמה, צילומים וטלוויזיה, ציורי פנים ועיצוב גבות, וכן סדנאות איפור - אישית, קבוצתית וסדנה ליום הולדת.',
+        showServices: true,
+    },
+    {
+        q: 'איפה נמצא העסק ולאילו אזורים השירות ניתן?',
+        a: `רותם יפרח מקבלת לקוחות ב${BUSINESS.street} ב${BUSINESS.city}, ומשרתת לקוחות מ${BUSINESS.areaServed.join(', ')} והסביבה.`,
+    },
+    {
+        q: 'מהן שעות הפעילות?',
+        a: `שעות הפעילות הן ${BUSINESS.hoursText}.`,
+    },
+    {
+        q: 'איך קובעים תור?',
+        a: `קובעים תור בהודעת וואטסאפ או בטלפון ${BUSINESS.phoneDisplay}. לאיפור כלות ולאירועים מומלץ לתאם פגישת ייעוץ מראש.`,
+    },
+    {
+        q: 'כמה עולים שירותי האיפור?',
+        a: `המחיר נקבע לפי סוג השירות, היקפו והמיקום. להצעת מחיר מדויקת אפשר לשלוח הודעה בוואטסאפ או להתקשר ${BUSINESS.phoneDisplay}.`,
+    },
+];

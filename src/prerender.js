@@ -16,7 +16,9 @@ export { BUSINESS, SITE_URL };
 export const ROUTES = [
     { path: '/', priority: '1.0' },
     ...SERVICES.map((service) => ({ path: servicePath(service.slug), priority: '0.9' })),
+    { path: '/about', priority: '0.8' },
     { path: '/portfolio', priority: '0.7' },
+    { path: '/privacy', priority: '0.2' },
     { path: '/accessibility', priority: '0.2' },
 ];
 

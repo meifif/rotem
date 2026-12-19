@@ -7,13 +7,15 @@ const PERSON_ID = `${SITE_URL}/#rotem`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const businessRef = { '@id': BUSINESS_ID };
+export const personRef = { '@id': PERSON_ID };
 
 const areaServed = BUSINESS.areaServed.map((name) => ({ '@type': 'City', name }));
 
 /** Nodes describing the business itself - included on every page. */
 const baseGraph = [
     {
-        '@type': 'BeautySalon',
+        // BeautySalon is already an Organization; naming both helps simpler parsers.
+        '@type': ['BeautySalon', 'Organization'],
         '@id': BUSINESS_ID,
         name: BUSINESS.name,
         alternateName: BUSINESS.latinName,
@@ -45,7 +47,9 @@ const baseGraph = [
         '@id': PERSON_ID,
         name: BUSINESS.shortName,
         alternateName: BUSINESS.latinName,
-        jobTitle: 'אמנית איפור ומעצבת גבות',
+        jobTitle: 'מאפרת מקצועית ומעצבת גבות',
+        description: 'מאפרת מקצועית ומעצבת גבות מחולון, עם למעלה מעשר שנות ניסיון, בוגרת ירין שחף ורוית אסף.',
+        image: BUSINESS.ogImage,
         worksFor: { '@id': BUSINESS_ID },
         knowsAbout: ['איפור כלות', 'איפור ערב', 'עיצוב גבות', 'סדנאות איפור'],
         url: `${SITE_URL}/`,

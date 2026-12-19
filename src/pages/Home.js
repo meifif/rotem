@@ -13,7 +13,8 @@ import ContactCTA from "../sections/ContactCTA";
 import InstagramFeed from "../sections/InstagramFeed";
 import Testimonials from "../sections/Testimonials";
 import Seo, { businessRef } from '../components/Seo';
-import { absoluteUrl } from '../config/site';
+import HomeFaq from '../sections/HomeFaq';
+import { HOME_FAQS, absoluteUrl } from '../config/site';
 import { SERVICES, servicePath } from '../data/services';
 
 const HOME_TITLE = 'רותם יפרח - מאפרת מקצועית ומעצבת גבות בחולון וראשון לציון';
@@ -35,6 +36,15 @@ const homeGraph = [
                 description: service.summary,
                 url: absoluteUrl(servicePath(service.slug)),
             },
+        })),
+    },
+    {
+        '@type': 'FAQPage',
+        '@id': absoluteUrl('/#faq'),
+        mainEntity: HOME_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: { '@type': 'Answer', text: faq.a },
         })),
     },
 ];
@@ -65,6 +75,9 @@ const Home = () => {
                 </section>
                 <section id="testimonials">
                     <Testimonials />
+                </section>
+                <section id="faq">
+                    <HomeFaq />
                 </section>
                 <section id="instagram">
                     <InstagramFeed />

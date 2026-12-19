@@ -4,6 +4,8 @@ import AccessibilityDeclaration from './pages/AccessibilityDeclaration';
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
 import ServicePage from './pages/ServicePage';
+import AboutPage from './pages/AboutPage';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import NotFound from './pages/NotFound';
 import ScrollToTop from './components/ScrollToTop';
 import FloatingContactButton from './components/FloatingContactButton';
@@ -31,6 +33,8 @@ export const AppRoutes = () => (
         <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services/:slug" element={<ServicePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/accessibility" element={<AccessibilityDeclaration />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="*" element={<NotFound />} />
